@@ -1,0 +1,67 @@
+/* =========================================================
+   BUILD UP BURGER — デザイントークン
+   デザインシステム（tokens.json）の値をCSS変数にしたものです。
+   色・文字・余白・角丸・線・影は、ここを変えればサイト全体に反映されます。
+   ========================================================= */
+
+:root {
+  /* ---- 色：Tin sign（明るいクリームの看板） ---- */
+  --surface-100: #eee6cd;   /* ページの地 */
+  --surface-200: #e2d4b4;   /* 枠で囲んだパネル */
+  --tan: #dfc79c;           /* パネル上のホバー・押下、写真枠の地 */
+  --ink: #271b10;           /* 本文・見出し・縁取り */
+  --ink-muted: #6b5a40;     /* 注記・点線・細い罫線 */
+
+  --ketchup: #9c3322;       /* ブランドの赤：看板文字・リボン・主ボタン */
+  --ketchup-deep: #651d0e;  /* 赤い塗りの押下時 */
+  --on-ketchup: #eee6cd;    /* 赤い塗りの上の文字 */
+  --ketchup-text: #9c3322;  /* 地の上の赤い文字（価格など） */
+
+  --teal: #437871;          /* 大きな看板文字・枠（24px以上） */
+  --teal-sign: #5e968a;     /* ティールの看板地 */
+  --teal-text: #33615c;     /* 小さいティールの文字・リンク */
+
+  --mustard: #d4a34c;       /* リボン・スターバースト */
+  --shake-pink: #daa9a7;    /* 小さなアクセント（1画面に1回まで） */
+  --on-fill: #271b10;       /* mustard / teal-sign / shake-pink の上の文字 */
+
+  --checker-dark: #100e0a;  /* 市松模様（両テーマ共通） */
+  --checker-light: #eee6cd;
+  --focus: #33615c;         /* フォーカスリング */
+
+  /* ---- 色：Chalkboard（黒板）テーマの値。案内板とフッターに使用 ---- */
+  --board-ground: #1a1610;
+  --board-ink: #eae5db;
+  --board-muted: #b3a68d;
+
+  /* ---- 書体 ---- */
+  --font-script: "Yellowtail", "Dela Gothic One", cursive;
+  --font-slab: "Alfa Slab One", "Dela Gothic One", Georgia, serif;
+  --font-jp-display: "Dela Gothic One", "Alfa Slab One", sans-serif;
+  --font-condensed: "Oswald", "Zen Kaku Gothic New", "Arial Narrow", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+
+  /* ---- 余白 ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- 角丸 ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- 線 ---- */
+  --stroke-hair: 1px;
+  --stroke-frame: 3px;
+
+  /* ---- 影（ぼかさない看板の影） ---- */
+  --shadow-sign: 4px 4px 0 #271b10;
+  --shadow-sign-sm: 2px 2px 0 #271b10;
+}

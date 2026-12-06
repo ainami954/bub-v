@@ -1,0 +1,180 @@
+/* =========================================================
+   BUILD UP BURGER — 部品（デザインシステムの bub- クラス）
+   値はすべて tokens.css の変数から取っています。
+   ========================================================= */
+
+/* ---------- SignHeading（筆記体＋ブロック文字＋日本語） ---------- */
+.bub-sign-heading {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.bub-sign-heading__script {
+  font-family: var(--font-script);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--ketchup-text);
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+  margin-left: var(--space-2);
+}
+.bub-sign-heading__block {
+  margin: 0;
+  font-family: var(--font-slab);
+  font-weight: 400;
+  font-size: 72px;
+  line-height: .95;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: var(--teal);
+  text-shadow: var(--shadow-sign);
+}
+.bub-sign-heading__block--ketchup { color: var(--ketchup); }
+.bub-sign-heading__jp {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-jp-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ---------- Ribbon ---------- */
+.bub-ribbon {
+  --bub-ribbon-fill: var(--mustard);
+  --bub-ribbon-ink: var(--on-fill);
+  position: relative;
+  display: inline-block;
+  padding: var(--space-2) var(--space-6);
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bub-ribbon-ink);
+  background: var(--bub-ribbon-fill);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
+  transform: rotate(-2deg);
+}
+.bub-ribbon--ketchup { --bub-ribbon-fill: var(--ketchup); --bub-ribbon-ink: var(--on-ketchup); }
+.bub-ribbon--teal { --bub-ribbon-fill: var(--teal-sign); --bub-ribbon-ink: var(--on-fill); }
+.bub-ribbon--straight { transform: none; }
+
+/* ---------- Badge ---------- */
+.bub-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-slab);
+  font-size: 18px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--on-ketchup);
+  background: var(--ketchup);
+  border: var(--stroke-frame) solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 3px var(--ketchup), inset 0 0 0 4px var(--on-ketchup);
+  transform: rotate(-3deg);
+}
+.bub-badge--seal {
+  width: 112px;
+  height: 112px;
+  padding: var(--space-3);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 18px;
+  letter-spacing: .08em;
+  color: var(--on-fill);
+  background: var(--teal-sign);
+  box-shadow: inset 0 0 0 5px var(--teal-sign), inset 0 0 0 6px var(--on-fill);
+  transform: rotate(8deg);
+}
+.bub-badge--mustard {
+  color: var(--on-fill);
+  background: var(--mustard);
+  box-shadow: inset 0 0 0 3px var(--mustard), inset 0 0 0 4px var(--on-fill);
+}
+.bub-badge--seal.bub-badge--mustard {
+  box-shadow: inset 0 0 0 5px var(--mustard), inset 0 0 0 6px var(--on-fill);
+}
+
+/* ---------- MenuBoard（価格の行） ---------- */
+.bub-menu__row { display: flex; align-items: baseline; gap: var(--space-1); }
+.bub-menu__name {
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 26px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.bub-menu__leader {
+  flex: 1;
+  min-width: var(--space-4);
+  border-bottom: 2px dotted var(--ink-muted);
+  transform: translateY(-5px);
+}
+.bub-menu__price {
+  font-family: var(--font-condensed);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 26px;
+  letter-spacing: .02em;
+  color: var(--ketchup-text);
+  white-space: nowrap;
+}
+
+/* ---------- CheckerBand（市松模様の帯） ---------- */
+.bub-checker {
+  display: block;
+  height: calc(var(--space-6) * 2);
+  border-block: var(--stroke-frame) solid var(--ink);
+  background: repeating-conic-gradient(var(--checker-dark) 0 25%, var(--checker-light) 0 50%) 0 0 / calc(var(--space-6) * 2) calc(var(--space-6) * 2);
+}
+.bub-checker--thin { height: var(--space-6); background-size: var(--space-6) var(--space-6); }
+
+/* ---------- Button ---------- */
+.bub-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-6);
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--on-ketchup);
+  background: var(--ketchup);
+  border: var(--stroke-frame) solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sign);
+  cursor: pointer;
+  transition: transform .08s ease-out, box-shadow .08s ease-out;
+}
+.bub-button:hover { transform: translate(-1px, -1px); color: var(--on-ketchup); }
+.bub-button:active { transform: translate(2px, 2px); box-shadow: var(--shadow-sign-sm); background: var(--ketchup-deep); }
+.bub-button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bub-button--secondary,
+.bub-button--secondary:hover { color: var(--ink); background: var(--surface-100); }
+.bub-button--secondary:active { background: var(--tan); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bub-button { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .bub-sign-heading__script { font-size: 40px; }
+  .bub-sign-heading__block { font-size: 48px; }
+  .bub-sign-heading__jp { font-size: 20px; }
+}
