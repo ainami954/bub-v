@@ -97,14 +97,25 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   flex-wrap: wrap;
 }
 .top__logo {
-  font-family: var(--font-slab);
-  font-size: 20px;
-  letter-spacing: .02em;
-  color: var(--ketchup);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
-  white-space: nowrap;
 }
-.top__logo:hover { color: var(--ketchup-deep); }
+.top__logo img { display: block; }
+.top__logo-character { height: 52px; width: auto; }
+/* ロゴ画像は上下に透明な余白が多いので、文字の部分だけを切り出して表示する */
+.top__logo-text {
+  height: 28px;
+  width: auto;
+  aspect-ratio: 2169 / 270;
+  object-fit: cover;
+  object-position: center;
+}
+.top__logo:hover img { transform: rotate(-2deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .top__logo img { transition: transform .12s ease-out; }
+}
 .nav { display: flex; gap: 24px; flex-wrap: wrap; }
 .nav a {
   color: var(--ink);
@@ -352,7 +363,8 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 600px) {
   .section { padding: var(--space-12) 16px; }
   .heading-1 { font-size: 30px; line-height: 36px; }
-  .top__logo { font-size: 15px; }
+  .top__logo-character { height: 40px; }
+  .top__logo-text { height: 20px; }
   .nav { gap: 12px; }
   .nav a { font-size: 13px; }
   .info-table th { width: 5em; white-space: normal; }
