@@ -370,7 +370,17 @@ img.photo__badge {
   padding: 40px 20px 48px;
 }
 .foot p { margin: var(--space-2) 0 0; font-size: 13px; color: var(--board-muted); }
-.foot .foot__logo { margin: 0; font-family: var(--font-slab); font-size: 26px; color: var(--board-ink); }
+.foot .foot__logo { margin: 0; line-height: 0; }
+/* ロゴ画像は上下に透明な余白が多いので、文字の部分だけを切り出して表示する */
+.foot__logo a { display: block; width: 260px; max-width: 100%; margin: 0 auto; }
+.foot__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2169 / 270;
+  object-fit: cover;
+  object-position: center;
+}
 .foot a { color: var(--mustard); }
 .foot a:hover { color: var(--board-ink); }
 
