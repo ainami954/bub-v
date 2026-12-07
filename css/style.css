@@ -88,6 +88,21 @@ img.photo__badge {
   transform: rotate(-5deg);
 }
 .photo__seal { position: absolute; top: -28px; right: -16px; }
+/* .photo > img（枠いっぱいに広げる指定）に負けないよう、位置・大きさをここで上書きする。
+   バッジの中心を、写真の右上の角から左に24px・下に28px（枠線の内側基準）の位置に置き、
+   右回りに12度傾ける。右に出る分の余白が足りない画面では、はみ出さないよう内側に寄せる */
+.photo > img.photo__seal {
+  inset: 28px 24px auto auto;
+  width: 130px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  transform: translate(min(50%, max(35px, calc((100vw - 1000px) / 2 + 39px))), -50%) rotate(12deg);
+}
+/* 狭い画面では右にはみ出す分の余白が足りないので、少し小さくして収める */
+@media (max-width: 1040px) {
+  .photo > img.photo__seal { width: 104px; }
+}
 
 /* ---------- ご提案用サンプルの帯 ---------- */
 .sample-bar {
