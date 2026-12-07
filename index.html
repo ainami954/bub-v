@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -22,7 +23,12 @@
       <img class="top__logo-character" src="images/bub_character_transparent.webp" alt="" width="1124" height="1012">
       <img class="top__logo-text" src="images/bub_logo_gg.webp" alt="BUILD UP BURGER" width="2169" height="725">
     </a>
-    <nav class="nav" aria-label="ページ内リンク">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="ページ内リンク">
       <a href="#menu">メニュー</a>
       <a href="#new">新しいお店</a>
       <a href="#info">店舗情報</a>
@@ -176,5 +182,6 @@
   <p><a href="https://www.instagram.com/build_up_burger/" target="_blank" rel="noopener">Instagram @build_up_burger</a></p>
 </footer>
 
+<script src="js/nav.js" defer></script>
 </body>
 </html>

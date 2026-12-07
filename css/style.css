@@ -99,9 +99,15 @@ img.photo__badge {
   border-radius: 0;
   transform: translate(min(50%, max(35px, calc((100vw - 1000px) / 2 + 39px))), -50%) rotate(12deg);
 }
-/* 狭い画面では右にはみ出す分の余白が足りないので、少し小さくして収める */
+/* 狭い画面では右にはみ出す分の余白が足りないので、小さくして収める。
+   そのうえで、バッジの「NEW STORE」の帯が写真の右上の角に重なって隠すように、
+   中心を写真の上の辺（枠線の内側）に置き、右端から32px内側に寄せる */
 @media (max-width: 1040px) {
-  .photo > img.photo__seal { width: 104px; }
+  .photo > img.photo__seal {
+    width: 88px;
+    inset: 0 32px auto auto;
+    transform: translate(50%, -50%) rotate(12deg);
+  }
 }
 
 /* ---------- ご提案用サンプルの帯 ---------- */
@@ -155,6 +161,36 @@ img.photo__badge {
   padding: 12px 2px;
 }
 .nav a:hover { color: var(--ketchup-text); }
+
+/* ハンバーガーボタン（スマホ幅でだけ表示する） */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--surface-100);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 1px 1px 0 var(--ink);
+  cursor: pointer;
+}
+.nav-toggle__bar {
+  display: block;
+  width: 20px;
+  height: 3px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-toggle__bar { transition: transform .2s ease, opacity .2s ease; }
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
 /* ---------- ヒーロー ---------- */
 .hero {
@@ -392,5 +428,19 @@ img.photo__badge {
   .top__logo-text { height: 20px; }
   .nav { gap: 12px; }
   .nav a { font-size: 13px; }
+  /* JSが動くときだけ、ナビをハンバーガーメニューにする（動かないときは今までどおり並べて表示） */
+  .js .nav-toggle { display: inline-flex; }
+  .js .nav {
+    display: none;
+    flex: 1 0 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+  .js .nav.is-open { display: flex; }
+  .js .nav a {
+    padding: 14px 4px;
+    font-size: 15px;
+    border-top: 1px dotted var(--ink-muted);
+  }
   .info-table th { width: 5em; white-space: normal; }
 }
