@@ -307,7 +307,7 @@ img.photo__badge {
   border-radius: var(--radius-md);
   font-size: 15px;
 }
-.ns-list .label { color: var(--ketchup-text); margin-right: 10px; }
+.ns-list .label { color: var(--ketchup-text); margin-right: 10px; font-weight: 700; }
 .newstore .bub-button { margin-top: 28px; }
 
 /* ---------- 店舗情報 ---------- */
