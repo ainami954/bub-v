@@ -72,6 +72,16 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .photo--light { background: var(--surface-100); }
 .photo--panel { background: var(--surface-200); }
 .photo__badge { position: absolute; top: -16px; left: -12px; }
+/* スタンプ画像は上下に透明な余白があるので、スタンプの部分だけを切り出して表示する */
+img.photo__badge {
+  display: block;
+  width: 150px;
+  height: auto;
+  aspect-ratio: 2172 / 540;
+  object-fit: cover;
+  object-position: center;
+  transform: rotate(-3deg);
+}
 .photo__seal { position: absolute; top: -28px; right: -16px; }
 
 /* ---------- ご提案用サンプルの帯 ---------- */
