@@ -69,6 +69,8 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   object-fit: cover;
   border-radius: calc(var(--radius-md) - var(--stroke-frame));
 }
+/* 縦長の写真を横長の枠に入れるとき、バーガーの具が見えるよう少し上寄りで切り出す */
+.photo > img.photo__img--portrait { object-position: center 45%; }
 .photo--light { background: var(--surface-100); }
 .photo--panel { background: var(--surface-200); }
 .photo__badge { position: absolute; top: -22px; left: -26px; }
