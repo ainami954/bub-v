@@ -138,6 +138,19 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   gap: var(--space-6);
 }
 
+/* リボン画像は上下に透明な余白が大きいので、リボンの部分だけを切り出して表示する */
+.hero__ribbon {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1254 / 300;
+  object-fit: cover;
+  object-position: center;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
 /* ✦ の飾り */
 .spark { position: absolute; font-size: 28px; line-height: 1; pointer-events: none; }
 .spark--mustard { color: var(--mustard); }
