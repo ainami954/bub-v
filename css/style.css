@@ -165,7 +165,8 @@ img.photo__badge {
 }
 
 /* リボン画像は上下に透明な余白が大きいので、リボンの部分だけを切り出して表示する */
-.hero__ribbon {
+.hero__ribbon,
+.newstore__ribbon {
   display: block;
   width: 220px;
   max-width: 100%;
@@ -176,6 +177,7 @@ img.photo__badge {
   transform: rotate(-2deg);
   transform-origin: left center;
 }
+.newstore__ribbon { width: 220px; }
 
 /* ✦ の飾り */
 .spark { position: absolute; font-size: 28px; line-height: 1; pointer-events: none; }
